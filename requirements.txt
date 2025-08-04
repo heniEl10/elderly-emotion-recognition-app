@@ -1,0 +1,40 @@
+# Dépendances principales pour le projet de reconnaissance d'émotions faciales
+
+# Framework de deep learning
+tensorflow>=2.8.0
+
+# Interface web
+streamlit>=1.22.0
+
+# Traitement d'images
+opencv-python>=4.6.0
+Pillow>=9.0.0
+
+# Calculs numériques
+numpy>=1.21.0
+pandas>=1.4.0
+
+# Visualisation
+matplotlib>=3.5.0
+seaborn>=0.11.0
+plotly>=5.0.0
+
+# Machine Learning
+scikit-learn>=1.1.0
+
+# Utilitaires
+tqdm>=4.64.0
+jupyter>=1.0.0
+ipykernel>=6.0.0
+
+# Gestion des fichiers
+h5py>=3.7.0
+
+# Interface utilisateur (optionnel)
+streamlit-option-menu>=0.3.0
+streamlit-aggrid>=0.3.0
+
+# Développement (optionnel)
+black>=22.0.0
+flake8>=4.0.0
+pytest>=7.0.0 

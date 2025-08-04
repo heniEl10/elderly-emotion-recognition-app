@@ -1,0 +1,97 @@
+{
+  "model_info": {
+    "name": "Emotion Recognition Model",
+    "version": "1.0.0",
+    "description": "Modèle de reconnaissance d'émotions faciales basé sur MobileNetV2",
+    "author": "Étudiant en stage",
+    "date_created": "2025",
+    "framework": "TensorFlow 2.x"
+  },
+  "architecture": {
+    "base_model": "MobileNetV2",
+    "input_shape": [224, 224, 3],
+    "output_classes": 7,
+    "transfer_learning": true,
+    "preprocessing": {
+      "normalization": "divide_by_255",
+      "resize": [224, 224],
+      "color_space": "RGB"
+    }
+  },
+  "classes": [
+    "angry",
+    "disgust", 
+    "fear",
+    "happy",
+    "sad",
+    "surprise",
+    "neutral"
+  ],
+  "training_config": {
+    "batch_size": 32,
+    "epochs": 50,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss_function": "categorical_crossentropy",
+    "metrics": ["accuracy"],
+    "validation_split": 0.2,
+    "random_state": 42
+  },
+  "data_augmentation": {
+    "rotation_range": 20,
+    "width_shift_range": 0.2,
+    "height_shift_range": 0.2,
+    "shear_range": 0.2,
+    "zoom_range": 0.2,
+    "horizontal_flip": true,
+    "fill_mode": "nearest"
+  },
+  "callbacks": {
+    "model_checkpoint": {
+      "monitor": "val_accuracy",
+      "save_best_only": true,
+      "mode": "max"
+    },
+    "early_stopping": {
+      "monitor": "val_accuracy",
+      "patience": 10,
+      "restore_best_weights": true
+    },
+    "reduce_lr_on_plateau": {
+      "monitor": "val_loss",
+      "factor": 0.5,
+      "patience": 5,
+      "min_lr": 1e-7
+    }
+  },
+  "performance": {
+    "accuracy": "> 80%",
+    "inference_time": "< 1 second",
+    "model_size": "~13 MB",
+    "dataset": "FER2013 / CK+"
+  },
+  "usage": {
+    "file_path": "final_emotion_recognition_model.h5",
+    "load_function": "tf.keras.models.load_model()",
+    "preprocessing_required": true,
+    "postprocessing": "argmax for class prediction"
+  },
+  "dependencies": {
+    "tensorflow": ">=2.8.0",
+    "opencv-python": ">=4.6.0",
+    "numpy": ">=1.21.0",
+    "scikit-learn": ">=1.1.0"
+  },
+  "notes": {
+    "limitations": [
+      "Requiert des visages clairement visibles",
+      "Performance optimale avec des images de bonne qualité",
+      "Peut être sensible aux variations d'éclairage"
+    ],
+    "recommendations": [
+      "Utiliser des images de visages de face",
+      "Éviter les images trop floues ou sombres",
+      "Tester avec différentes expressions faciales"
+    ]
+  }
+} 
