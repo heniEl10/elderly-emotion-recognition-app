@@ -1,10 +1,10 @@
-# 🎭 Projet de Reconnaissance d'Émotions Faciales
+# Projet de Reconnaissance d'Émotions Faciales
 
-## 📋 Description
+##  Description
 
 Ce projet implémente un système de reconnaissance d'émotions faciales utilisant l'apprentissage profond. Le modèle est basé sur l'architecture MobileNetV2 et entraîné pour classifier 7 émotions différentes : colère, dégoût, peur, joie, tristesse, surprise et neutralité.
 
-## 🎯 Fonctionnalités
+##  Fonctionnalités
 
 - **Reconnaissance d'émotions** : Analyse automatique des expressions faciales
 - **Interface web interactive** : Application Streamlit intuitive
@@ -12,7 +12,7 @@ Ce projet implémente un système de reconnaissance d'émotions faciales utilisa
 - **Support webcam** : Analyse en temps réel (expérimental)
 - **Modèle personnalisé** : Entraîné spécifiquement pour la tâche
 
-## 🏗️ Architecture du Projet
+##  Architecture du Projet
 
 ```
 app/
@@ -26,12 +26,11 @@ app/
 └── README.md                          # Documentation du projet
 ```
 
-## 🧠 Architecture du Modèle
+##  Architecture du Modèle
 
 ### Spécifications Techniques
 - **Architecture de base** : MobileNetV2 (pré-entraîné sur ImageNet)
 - **Transfer Learning** : Fine-tuning sur le dataset d'émotions
-- **Taille d'entrée** : 224x224 pixels
 - **Classes** : 7 émotions (angry, disgust, fear, happy, sad, surprise, neutral)
 - **Optimiseur** : Adam avec learning rate adaptatif
 - **Fonction de perte** : Categorical Crossentropy
@@ -53,7 +52,7 @@ Dropout(0.3)
 Dense(7, activation='softmax')
 ```
 
-## 🚀 Installation et Utilisation
+##  Installation et Utilisation
 
 ### Prérequis
 
@@ -87,7 +86,7 @@ streamlit run app.py
 
 L'application sera accessible à l'adresse : `http://localhost:8501`
 
-## 📊 Utilisation de l'Application
+##  Utilisation de l'Application
 
 ### 1. Téléversement d'Image
 - Cliquez sur "Choisissez une image..."
@@ -104,7 +103,7 @@ L'application sera accessible à l'adresse : `http://localhost:8501`
 - Cliquez sur "Démarrer la Webcam"
 - L'émotion sera détectée en temps réel
 
-## 🔬 Développement et Entraînement
+##  Développement et Entraînement
 
 ### Développement du Modèle
 
@@ -139,12 +138,6 @@ Le modèle a été développé en suivant ces étapes :
    - Matrice de confusion
    - Rapport de classification
 
-## 📈 Performances
-
-### Métriques du Modèle
-- **Précision globale** : > 80%
-- **Temps de prédiction** : < 1 seconde
-- **Taille du modèle** : ~13 MB
 
 ### Classes d'Émotions
 | Émotion | Description |
@@ -157,7 +150,7 @@ Le modèle a été développé en suivant ces étapes :
 | surprise | Surprise |
 | neutral | Neutralité |
 
-## 🔧 Personnalisation
+##  Personnalisation
 
 ### Modification des Paramètres
 
@@ -183,17 +176,17 @@ EMOTIONS = ['angry', 'disgust', 'fear', 'happy', 'sad', 'surprise', 'neutral']
 - ✅ **Documentation** : Instructions complètes et claires
 
 ### Fonctionnalités Validées
-- 🎯 Reconnaissance d'émotions sur images
-- 📊 Visualisation des probabilités
-- 🖼️ Interface utilisateur intuitive
+-  Reconnaissance d'émotions sur images
+-  Visualisation des probabilités
+-  Interface utilisateur intuitive
 
-## 🐛 Dépannage
+##  Dépannage
 
 ### Problèmes Courants
 
 1. **Modèle non trouvé**
    ```
-   ❌ Erreur lors du chargement du modèle
+    Erreur lors du chargement du modèle
    ```
    **Solution** : Vérifier que `final_emotion_recognition_model.h5` est présent
 
@@ -205,7 +198,7 @@ EMOTIONS = ['angry', 'disgust', 'fear', 'happy', 'sad', 'surprise', 'neutral']
 
 3. **Webcam non accessible**
    ```
-   ❌ Impossible d'ouvrir la webcam
+    Impossible d'ouvrir la webcam
    ```
    **Solution** : Vérifier les permissions de la caméra
 
@@ -217,7 +210,7 @@ import logging
 logging.basicConfig(level=logging.DEBUG)
 ```
 
-## 📚 Ressources et Références
+##  Ressources et Références
 
 ### Datasets Utilisés
 - **FER2013** : Dataset de reconnaissance d'émotions faciales
@@ -234,7 +227,7 @@ logging.basicConfig(level=logging.DEBUG)
 - **Scikit-learn** : Métriques et préprocessing
 
 
-## 📄 Licence
+##  Licence
 
 Ce projet est développé dans le cadre d'un stage académique pour la Fondation MASCIR UM6P.
 
